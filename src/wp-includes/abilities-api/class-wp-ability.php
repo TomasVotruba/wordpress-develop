@@ -797,7 +797,7 @@ class WP_Ability {
 
 		return array_all(
 			$capabilities,
-			fn( $capability ) => is_string( $capability ) && '' !== trim( $capability )
+			fn( $capability ): bool => is_string( $capability ) && '' !== trim( $capability )
 		);
 	}
 

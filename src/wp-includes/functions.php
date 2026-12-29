@@ -3206,7 +3206,7 @@ function wp_ext2type( $ext ) {
 
 	return array_find_key(
 		$ext2type,
-		fn( $exts ) => in_array( $ext, $exts, true )
+		fn( $exts ): bool => in_array( $ext, $exts, true )
 	);
 }
 
@@ -5623,7 +5623,7 @@ function wp_is_numeric_array( $data ): bool {
 		return false;
 	}
 
-	return array_all( $data, fn( $value, $key ) => ! is_string( $key ) );
+	return array_all( $data, fn( $value, $key ): bool => ! is_string( $key ) );
 }
 
 /**
